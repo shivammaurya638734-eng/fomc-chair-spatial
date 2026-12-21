@@ -19,6 +19,8 @@ object CrisisRepository {
             employmentProtection = 64,
             marketStability = 82,
         ),
+        ratePathLabels = listOf("Sep 08", "Dec 08", "Mar 09", "Jun 09", "Sep 09"),
+        actualRatePath = listOf(2.00f, 1.50f, 1.00f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f),
         meetings = listOf(
             FomcMeeting(
                 meetingNumber = 1,
@@ -30,22 +32,9 @@ object CrisisRepository {
                 actualBpsChange = -50,
                 taylorRuleTargetPercent = 1.75,
                 kpis = listOf(
-                    KpiMetric(
-                        label = "Inflation:",
-                        value = "4.9%",
-                        subtitle = "CPI YoY",
-                    ),
-                    KpiMetric(
-                        label = "Unemployment:",
-                        value = "6.1%",
-                        subtitle = "Aug 2008",
-                    ),
-                    KpiMetric(
-                        label = "S&P 500:",
-                        value = "-18%",
-                        subtitle = "YTD",
-                        isNegative = true,
-                    ),
+                    KpiMetric(label = "Inflation:", value = "4.9%", subtitle = "CPI YoY"),
+                    KpiMetric(label = "Unemployment:", value = "6.1%", subtitle = "Aug 2008"),
+                    KpiMetric(label = "S&P 500:", value = "-18%", subtitle = "YTD", isNegative = true),
                 ),
                 chartTitle = "MARKET INDEX TREND (2008)",
                 chartPoints = listOf(
@@ -82,22 +71,9 @@ object CrisisRepository {
                 actualBpsChange = -50,
                 taylorRuleTargetPercent = 1.00,
                 kpis = listOf(
-                    KpiMetric(
-                        label = "Inflation:",
-                        value = "3.7%",
-                        subtitle = "CPI YoY",
-                    ),
-                    KpiMetric(
-                        label = "Unemployment:",
-                        value = "6.5%",
-                        subtitle = "Oct 2008",
-                    ),
-                    KpiMetric(
-                        label = "S&P 500:",
-                        value = "-34%",
-                        subtitle = "YTD",
-                        isNegative = true,
-                    ),
+                    KpiMetric(label = "Inflation:", value = "3.7%", subtitle = "CPI YoY"),
+                    KpiMetric(label = "Unemployment:", value = "6.5%", subtitle = "Oct 2008"),
+                    KpiMetric(label = "S&P 500:", value = "-34%", subtitle = "YTD", isNegative = true),
                 ),
                 chartTitle = "MARKET INDEX TREND (OCT 2008)",
                 chartPoints = listOf(
@@ -134,22 +110,9 @@ object CrisisRepository {
                 actualBpsChange = -75,
                 taylorRuleTargetPercent = 0.25,
                 kpis = listOf(
-                    KpiMetric(
-                        label = "Inflation:",
-                        value = "0.1%",
-                        subtitle = "CPI YoY",
-                    ),
-                    KpiMetric(
-                        label = "Unemployment:",
-                        value = "7.2%",
-                        subtitle = "Dec 2008",
-                    ),
-                    KpiMetric(
-                        label = "S&P 500:",
-                        value = "-38%",
-                        subtitle = "YTD",
-                        isNegative = true,
-                    ),
+                    KpiMetric(label = "Inflation:", value = "0.1%", subtitle = "CPI YoY"),
+                    KpiMetric(label = "Unemployment:", value = "7.2%", subtitle = "Dec 2008"),
+                    KpiMetric(label = "S&P 500:", value = "-38%", subtitle = "YTD", isNegative = true),
                 ),
                 chartTitle = "MARKET INDEX TREND (Q4 2008)",
                 chartPoints = listOf(
@@ -179,7 +142,480 @@ object CrisisRepository {
         ),
     )
 
-    val allCases: List<CrisisCase> = listOf(crisis2008)
+    val crisis2020: CrisisCase = CrisisCase(
+        id = "covid_2020",
+        yearLabel = "2020",
+        title = "2020 COVID-19 Shock",
+        subtitle = "CASE 02: PANDEMIC LIQUIDITY SHOCK",
+        startingRatePercent = 1.75,
+        actualFedScore = ScorecardMetrics(
+            inflationControl = 70,
+            employmentProtection = 84,
+            marketStability = 88,
+        ),
+        ratePathLabels = listOf("Mar 20", "Jun 20", "Sep 20", "Dec 20", "Mar 21"),
+        actualRatePath = listOf(1.75f, 1.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f),
+        meetings = listOf(
+            FomcMeeting(
+                meetingNumber = 1,
+                totalMeetings = 3,
+                dateLabel = "MAR 2020",
+                shortDate = "Mar 20",
+                caseBadge = "CASE 02: COVID-19 SHOCK",
+                currentRatePercent = 1.75,
+                actualBpsChange = -50,
+                taylorRuleTargetPercent = 1.00,
+                kpis = listOf(
+                    KpiMetric(label = "Inflation:", value = "2.3%", subtitle = "CPI YoY"),
+                    KpiMetric(label = "Unemployment:", value = "3.5%", subtitle = "Feb 2020"),
+                    KpiMetric(label = "S&P 500:", value = "-12%", subtitle = "Q1 Shock", isNegative = true),
+                ),
+                chartTitle = "MARKET INDEX TREND (Q1 2020)",
+                chartPoints = listOf(
+                    3320f, 3340f, 3358f, 3375f, 3362f, 3338f, 3290f, 3240f,
+                    3120f, 3050f, 3110f, 3020f, 2960f, 2880f, 2940f, 2810f,
+                    2740f, 2660f, 2520f, 2610f, 2480f, 2390f, 2450f, 2310f,
+                    2237f, 2360f, 2440f, 2520f, 2480f, 2540f, 2610f, 2584f,
+                ),
+                chartXAxisLabels = listOf("JAN 20", "FEB 20", "MAR 20", "APR 20"),
+                milestone = MilestonePopupData(
+                    pointIndex = 20,
+                    dateLabel = "Mar 15",
+                    title = "MAR 15 · GLOBAL LOCKDOWNS",
+                    benchmarkBadge = "Taylor Rule Benchmark: 0.25%",
+                    body = "Sudden global shutdowns triggered a dash for cash across Treasury and corporate debt markets.",
+                ),
+                headlines = listOf(
+                    "WHO Declares Global COVID-19 Pandemic",
+                    "Treasury Market Liquidity Dries Up Overnight",
+                    "Airlines & Retailers Halt Operations Worldwide",
+                ),
+                rateOptionsBps = listOf(-100, -50, 0, 50, 75),
+                guidanceOptions = listOf("Whatever It Takes", "Data-Dependent", "Fight Inflation"),
+                minutesQuote = "\"The coronavirus poses evolving risks to economic activity; the Committee is prepared to act.\"",
+                minutesAttribution = "— FOMC Emergency Statement, Mar 2020",
+            ),
+            FomcMeeting(
+                meetingNumber = 2,
+                totalMeetings = 3,
+                dateLabel = "MAR 15 2020",
+                shortDate = "Mar 15",
+                caseBadge = "CASE 02: COVID-19 SHOCK",
+                currentRatePercent = 1.25,
+                actualBpsChange = -100,
+                taylorRuleTargetPercent = 0.25,
+                kpis = listOf(
+                    KpiMetric(label = "Inflation:", value = "1.5%", subtitle = "CPI YoY"),
+                    KpiMetric(label = "Unemployment:", value = "4.4%", subtitle = "Mar 2020"),
+                    KpiMetric(label = "S&P 500:", value = "-28%", subtitle = "Peak Drop", isNegative = true),
+                ),
+                chartTitle = "EQUITY VOLATILITY & LIQUIDITY",
+                chartPoints = listOf(
+                    3050f, 2980f, 2910f, 2860f, 2740f, 2650f, 2580f, 2490f,
+                    2420f, 2360f, 2305f, 2237f, 2310f, 2390f, 2475f, 2510f,
+                    2460f, 2520f, 2580f, 2620f, 2665f, 2690f, 2730f, 2765f,
+                    2740f, 2790f, 2815f, 2840f, 2820f, 2870f, 2900f, 2912f,
+                ),
+                chartXAxisLabels = listOf("EARLY MAR", "MID MAR", "LATE MAR", "APR 20"),
+                milestone = MilestonePopupData(
+                    pointIndex = 11,
+                    dateLabel = "Mar 23",
+                    title = "MAR 23 · UNLIMITED QE LAUNCH",
+                    benchmarkBadge = "Taylor Rule Benchmark: 0.25%",
+                    body = "Open-ended asset purchases restored Treasury market functioning and stemmed the credit selloff.",
+                ),
+                headlines = listOf(
+                    "Jobless Claims Surge Past 3.3 Million",
+                    "Fed Announces Open-Ended Treasury Purchases",
+                    "Congress Negotiates $2.2T CARES Rescue Bill",
+                ),
+                rateOptionsBps = listOf(-100, -50, 0, 50, 75),
+                guidanceOptions = listOf("Whatever It Takes", "Data-Dependent", "Fight Inflation"),
+                minutesQuote = "\"The Committee expects to maintain this target range until the economy has weathered recent events.\"",
+                minutesAttribution = "— FOMC Statement, Mar 15 2020",
+            ),
+            FomcMeeting(
+                meetingNumber = 3,
+                totalMeetings = 3,
+                dateLabel = "JUNE 2020",
+                shortDate = "Jun 20",
+                caseBadge = "CASE 02: COVID-19 SHOCK",
+                currentRatePercent = 0.25,
+                actualBpsChange = 0,
+                taylorRuleTargetPercent = 0.25,
+                kpis = listOf(
+                    KpiMetric(label = "Inflation:", value = "0.6%", subtitle = "CPI YoY"),
+                    KpiMetric(label = "Unemployment:", value = "11.1%", subtitle = "Jun 2020"),
+                    KpiMetric(label = "S&P 500:", value = "-4%", subtitle = "Rebound YTD", isNegative = true),
+                ),
+                chartTitle = "RECOVERY TRAJECTORY (Q2 2020)",
+                chartPoints = listOf(
+                    2640f, 2680f, 2720f, 2750f, 2785f, 2810f, 2835f, 2860f,
+                    2820f, 2875f, 2910f, 2935f, 2955f, 2990f, 3020f, 3045f,
+                    3070f, 3110f, 3145f, 3180f, 3205f, 3150f, 3090f, 3110f,
+                    3060f, 3095f, 3120f, 3140f, 3100f, 3130f, 3155f, 3175f,
+                ),
+                chartXAxisLabels = listOf("APR 20", "MAY 20", "JUN 20", "JUL 20"),
+                milestone = MilestonePopupData(
+                    pointIndex = 19,
+                    dateLabel = "Jun 10",
+                    title = "JUNE 10 · DOT PLOT FREEZE",
+                    benchmarkBadge = "Taylor Rule Benchmark: 0.25%",
+                    body = "Policymakers signaled zero rate hikes through 2022 as employment remained far below pre-pandemic highs.",
+                ),
+                headlines = listOf(
+                    "Economy Reopens Unevenly Across States",
+                    "Fed Projects Near-Zero Rates Through 2022",
+                    "Small Business Credit Facilities Ramp Up",
+                ),
+                rateOptionsBps = listOf(-100, -50, 0, 50, 75),
+                guidanceOptions = listOf("Whatever It Takes", "Data-Dependent", "Fight Inflation"),
+                minutesQuote = "\"The ongoing public health crisis will weigh heavily on economic activity and employment in the near term.\"",
+                minutesAttribution = "— FOMC Statement, June 2020",
+            ),
+        ),
+    )
+
+    val crisis2022: CrisisCase = CrisisCase(
+        id = "inflation_2022",
+        yearLabel = "2022",
+        title = "2022 Inflation Surge",
+        subtitle = "CASE 03: INFLATION SURGE",
+        startingRatePercent = 1.00,
+        actualFedScore = ScorecardMetrics(
+            inflationControl = 78,
+            employmentProtection = 82,
+            marketStability = 74,
+        ),
+        ratePathLabels = listOf("Jun 22", "Sep 22", "Dec 22", "Mar 23", "Jun 23"),
+        actualRatePath = listOf(1.00f, 1.75f, 2.50f, 3.25f, 4.00f, 4.50f, 5.00f, 5.25f),
+        meetings = listOf(
+            FomcMeeting(
+                meetingNumber = 1,
+                totalMeetings = 3,
+                dateLabel = "JUNE 2022",
+                shortDate = "Jun 22",
+                caseBadge = "CASE 03: INFLATION SURGE",
+                currentRatePercent = 1.00,
+                actualBpsChange = 75,
+                taylorRuleTargetPercent = 1.75,
+                kpis = listOf(
+                    KpiMetric(label = "CPI Inflation:", value = "8.6%", subtitle = "YoY May 2022"),
+                    KpiMetric(label = "Unemployment:", value = "3.6%", subtitle = "Near Historical Low"),
+                    KpiMetric(label = "Fed Funds:", value = "1.00%", subtitle = "Current Target"),
+                ),
+                chartTitle = "CPI INFLATION TRAJECTORY (2021-2022)",
+                chartPoints = listOf(
+                    1.4f, 1.6f, 1.5f, 1.7f, 1.9f, 2.6f, 3.4f, 4.2f,
+                    4.9f, 5.3f, 5.4f, 5.3f, 5.4f, 5.8f, 6.2f, 6.8f,
+                    7.0f, 7.2f, 7.5f, 7.9f, 8.2f, 8.5f, 8.4f, 8.3f,
+                    8.5f, 8.6f, 8.7f, 8.8f, 8.6f, 8.9f, 9.0f, 9.1f,
+                ),
+                chartXAxisLabels = listOf("Q1 21", "Q3 21", "Q1 22", "JUN 22"),
+                milestone = MilestonePopupData(
+                    pointIndex = 25,
+                    dateLabel = "June 10",
+                    title = "JUNE 10 · 8.6% CPI SHOCK",
+                    benchmarkBadge = "Taylor Rule Benchmark: 1.75%",
+                    body = "Hotter-than-expected May CPI forced markets to reprice from +50 bps to a historic +75 bps hike.",
+                ),
+                headlines = listOf(
+                    "Gas Hits Record High Across US",
+                    "CPI Surges to 40-Year Peak (8.6%)",
+                    "Bond Yields Spike Ahead of June FOMC",
+                ),
+                rateOptionsBps = listOf(-100, -50, 0, 50, 75),
+                guidanceOptions = listOf("Anchor Inflation", "Data-Dependent", "Support Growth"),
+                minutesQuote = "\"Inflation remains elevated, reflecting supply and demand imbalances and higher energy prices.\"",
+                minutesAttribution = "— FOMC Statement, June 2022",
+            ),
+            FomcMeeting(
+                meetingNumber = 2,
+                totalMeetings = 3,
+                dateLabel = "JULY 2022",
+                shortDate = "Jul 22",
+                caseBadge = "CASE 03: INFLATION SURGE",
+                currentRatePercent = 1.75,
+                actualBpsChange = 75,
+                taylorRuleTargetPercent = 2.50,
+                kpis = listOf(
+                    KpiMetric(label = "CPI Inflation:", value = "9.1%", subtitle = "YoY June 2022"),
+                    KpiMetric(label = "Unemployment:", value = "3.5%", subtitle = "Tight Labor"),
+                    KpiMetric(label = "Fed Funds:", value = "1.75%", subtitle = "Current Target"),
+                ),
+                chartTitle = "CPI INFLATION TRAJECTORY (2022)",
+                chartPoints = listOf(
+                    7.0f, 7.2f, 7.4f, 7.5f, 7.7f, 7.9f, 8.1f, 8.3f,
+                    8.5f, 8.4f, 8.3f, 8.5f, 8.6f, 8.8f, 9.0f, 9.1f,
+                    9.0f, 8.9f, 8.8f, 8.7f, 8.6f, 8.5f, 8.6f, 8.5f,
+                    8.4f, 8.3f, 8.3f, 8.2f, 8.2f, 8.1f, 8.2f, 8.1f,
+                ),
+                chartXAxisLabels = listOf("JAN 22", "MAR 22", "MAY 22", "JUL 22"),
+                milestone = MilestonePopupData(
+                    pointIndex = 15,
+                    dateLabel = "July 13",
+                    title = "JULY 13 · 9.1% PEAK PRINT",
+                    benchmarkBadge = "Taylor Rule Benchmark: 2.50%",
+                    body = "Broad-based shelter and food inflation pushed headline CPI to its highest level since 1981.",
+                ),
+                headlines = listOf(
+                    "Headline CPI Reaches 9.1% Year-Over-Year",
+                    "Mortgage Rates Surge Past 5.5%",
+                    "Labor Market Adds 372,000 Jobs in June",
+                ),
+                rateOptionsBps = listOf(-100, -50, 0, 50, 75),
+                guidanceOptions = listOf("Anchor Inflation", "Data-Dependent", "Support Growth"),
+                minutesQuote = "\"The Committee is strongly committed to returning inflation to its 2 percent objective.\"",
+                minutesAttribution = "— FOMC Statement, July 2022",
+            ),
+            FomcMeeting(
+                meetingNumber = 3,
+                totalMeetings = 3,
+                dateLabel = "SEPT 2022",
+                shortDate = "Sep 22",
+                caseBadge = "CASE 03: INFLATION SURGE",
+                currentRatePercent = 2.50,
+                actualBpsChange = 75,
+                taylorRuleTargetPercent = 3.25,
+                kpis = listOf(
+                    KpiMetric(label = "CPI Inflation:", value = "8.3%", subtitle = "YoY Aug 2022"),
+                    KpiMetric(label = "Unemployment:", value = "3.7%", subtitle = "Resilient"),
+                    KpiMetric(label = "Fed Funds:", value = "2.50%", subtitle = "Current Target"),
+                ),
+                chartTitle = "CORE CPI PERSISTENCE (2022)",
+                chartPoints = listOf(
+                    5.5f, 5.7f, 5.9f, 6.0f, 6.2f, 6.3f, 6.4f, 6.5f,
+                    6.4f, 6.3f, 6.2f, 6.1f, 6.0f, 6.0f, 5.9f, 5.9f,
+                    5.9f, 6.0f, 6.1f, 6.2f, 6.3f, 6.3f, 6.4f, 6.5f,
+                    6.6f, 6.6f, 6.5f, 6.6f, 6.5f, 6.4f, 6.3f, 6.3f,
+                ),
+                chartXAxisLabels = listOf("Q1 22", "Q2 22", "AUG 22", "SEP 22"),
+                milestone = MilestonePopupData(
+                    pointIndex = 20,
+                    dateLabel = "Aug 26",
+                    title = "AUG 26 · JACKSON HOLE",
+                    benchmarkBadge = "Taylor Rule Benchmark: 3.25%",
+                    body = "The Chair warned households to expect some pain as restrictive policy stays higher for longer.",
+                ),
+                headlines = listOf(
+                    "Jackson Hole Signals Higher For Longer",
+                    "Core Services Inflation Continues Climbing",
+                    "Equities Pull Back on Global Rate Tightening",
+                ),
+                rateOptionsBps = listOf(-100, -50, 0, 50, 75),
+                guidanceOptions = listOf("Anchor Inflation", "Data-Dependent", "Support Growth"),
+                minutesQuote = "\"Restoring price stability will likely require maintaining a restrictive policy stance for some time.\"",
+                minutesAttribution = "— Jackson Hole Remarks, Aug 2022",
+            ),
+        ),
+    )
+
+    val crisisToday: CrisisCase = CrisisCase(
+        id = "live_today",
+        yearLabel = "Today",
+        title = "Today's Live Call",
+        subtitle = "LIVE CASE · MCP BRIDGE READY",
+        startingRatePercent = 4.25,
+        actualFedScore = ScorecardMetrics(
+            inflationControl = 80,
+            employmentProtection = 78,
+            marketStability = 80,
+        ),
+        ratePathLabels = listOf("Now", "M+2", "M+4", "M+6", "M+12"),
+        actualRatePath = listOf(4.25f, 4.00f, 3.75f, 3.75f, 3.50f, 3.50f, 3.25f, 3.25f),
+        meetings = listOf(
+            FomcMeeting(
+                meetingNumber = 1,
+                totalMeetings = 3,
+                dateLabel = "TODAY · LIVE",
+                shortDate = "Now",
+                caseBadge = "LIVE CASE · LOCAL MCP (8765)",
+                currentRatePercent = 4.25,
+                actualBpsChange = -50,
+                taylorRuleTargetPercent = 4.00,
+                kpis = listOf(
+                    KpiMetric(label = "Core PCE:", value = "2.7%", subtitle = "YoY Estimate"),
+                    KpiMetric(label = "Unemployment:", value = "4.1%", subtitle = "Latest Print"),
+                    KpiMetric(label = "Fed Funds:", value = "4.25%", subtitle = "Current Target"),
+                ),
+                chartTitle = "LIVE SCENARIO TRAJECTORY",
+                chartPoints = listOf(
+                    4.9f, 4.8f, 4.7f, 4.6f, 4.5f, 4.4f, 4.3f, 4.2f,
+                    4.1f, 4.0f, 3.9f, 3.8f, 3.7f, 3.6f, 3.4f, 3.3f,
+                    3.2f, 3.1f, 3.0f, 2.9f, 2.9f, 2.8f, 2.8f, 2.7f,
+                    2.8f, 2.7f, 2.7f, 2.6f, 2.7f, 2.6f, 2.7f, 2.7f,
+                ),
+                chartXAxisLabels = listOf("-6M", "-4M", "-2M", "TODAY"),
+                milestone = MilestonePopupData(
+                    pointIndex = 24,
+                    dateLabel = "MCP Live",
+                    title = "LOCAL MCP BRIDGE READY",
+                    benchmarkBadge = "POST localhost:8765/api/scenario",
+                    body = "Push fresh macro JSON from Claude Desktop, Cursor, or Antigravity via server.py to overwrite this live case.",
+                ),
+                headlines = listOf(
+                    "Dual Mandate Balances Cooling Jobs & Sticky Services",
+                    "Bond Markets Price Gradual Policy Normalization",
+                    "Send POST /api/scenario to Push Live Macro Shock",
+                ),
+                rateOptionsBps = listOf(-100, -50, 0, 50, 75),
+                guidanceOptions = listOf("Anchor Inflation", "Data-Dependent", "Support Growth"),
+                minutesQuote = "\"Participants noted that the risks to achieving employment and inflation goals remain roughly in balance.\"",
+                minutesAttribution = "— Live Briefing Default · MCP Ready",
+            ),
+            FomcMeeting(
+                meetingNumber = 2,
+                totalMeetings = 3,
+                dateLabel = "NEXT MEETING",
+                shortDate = "M+2",
+                caseBadge = "LIVE CASE · LOCAL MCP (8765)",
+                currentRatePercent = 4.00,
+                actualBpsChange = 0,
+                taylorRuleTargetPercent = 3.75,
+                kpis = listOf(
+                    KpiMetric(label = "Core PCE:", value = "2.5%", subtitle = "Projected"),
+                    KpiMetric(label = "Unemployment:", value = "4.2%", subtitle = "Projected"),
+                    KpiMetric(label = "Fed Funds:", value = "4.00%", subtitle = "Projected"),
+                ),
+                chartTitle = "LIVE SCENARIO PROJECTION",
+                chartPoints = listOf(
+                    3.2f, 3.1f, 3.0f, 3.0f, 2.9f, 2.9f, 2.8f, 2.8f,
+                    2.8f, 2.7f, 2.7f, 2.7f, 2.6f, 2.6f, 2.6f, 2.5f,
+                    2.5f, 2.5f, 2.4f, 2.5f, 2.4f, 2.4f, 2.4f, 2.5f,
+                    2.4f, 2.4f, 2.3f, 2.4f, 2.4f, 2.5f, 2.4f, 2.4f,
+                ),
+                chartXAxisLabels = listOf("TODAY", "M+1", "M+2", "M+3"),
+                milestone = MilestonePopupData(
+                    pointIndex = 16,
+                    dateLabel = "Midpoint",
+                    title = "MIDPOINT CHECK-IN",
+                    benchmarkBadge = "Taylor Rule Benchmark: 3.75%",
+                    body = "Monitor wage growth and core services inflation before accelerating easing toward neutral.",
+                ),
+                headlines = listOf(
+                    "Core Services Disinflation Shows Mixed Momentum",
+                    "Treasury Term Premium Stabilizes Near Neutral",
+                    "Data-Dependent Forward Guidance Keeps Options Open",
+                ),
+                rateOptionsBps = listOf(-100, -50, 0, 50, 75),
+                guidanceOptions = listOf("Anchor Inflation", "Data-Dependent", "Support Growth"),
+                minutesQuote = "\"Policy decisions will continue to be made meeting by meeting based on incoming data.\"",
+                minutesAttribution = "— Live Briefing Default · MCP Ready",
+            ),
+            FomcMeeting(
+                meetingNumber = 3,
+                totalMeetings = 3,
+                dateLabel = "FINAL CALL",
+                shortDate = "M+4",
+                caseBadge = "LIVE CASE · LOCAL MCP (8765)",
+                currentRatePercent = 3.75,
+                actualBpsChange = 0,
+                taylorRuleTargetPercent = 3.50,
+                kpis = listOf(
+                    KpiMetric(label = "Core PCE:", value = "2.3%", subtitle = "Projected"),
+                    KpiMetric(label = "Unemployment:", value = "4.2%", subtitle = "Projected"),
+                    KpiMetric(label = "Fed Funds:", value = "3.75%", subtitle = "Projected"),
+                ),
+                chartTitle = "TERMINAL RATE HORIZON",
+                chartPoints = listOf(
+                    2.7f, 2.7f, 2.6f, 2.6f, 2.5f, 2.5f, 2.5f, 2.4f,
+                    2.4f, 2.4f, 2.4f, 2.3f, 2.3f, 2.3f, 2.3f, 2.3f,
+                    2.2f, 2.2f, 2.3f, 2.2f, 2.2f, 2.2f, 2.2f, 2.2f,
+                    2.2f, 2.1f, 2.2f, 2.2f, 2.1f, 2.2f, 2.2f, 2.1f,
+                ),
+                chartXAxisLabels = listOf("M+2", "M+4", "M+6", "M+12"),
+                milestone = MilestonePopupData(
+                    pointIndex = 20,
+                    dateLabel = "Neutral",
+                    title = "LONG-RUN NEUTRAL RATE",
+                    benchmarkBadge = "Taylor Rule Benchmark: 3.50%",
+                    body = "Finalizing the cycle requires judging whether neutral rates have shifted higher structurally.",
+                ),
+                headlines = listOf(
+                    "Economists Debate Long-Run Neutral Policy Rate",
+                    "Credit Spreads Remain Well-Anchored",
+                    "Final Press Conference Sets 12-Month Path",
+                ),
+                rateOptionsBps = listOf(-100, -50, 0, 50, 75),
+                guidanceOptions = listOf("Anchor Inflation", "Data-Dependent", "Support Growth"),
+                minutesQuote = "\"A patient approach allows the Committee to assess the cumulative effects of prior adjustments.\"",
+                minutesAttribution = "— Live Briefing Default · MCP Ready",
+            ),
+        ),
+    )
+
+    val allCases: List<CrisisCase> = listOf(
+        crisis2008,
+        crisis2020,
+        crisis2022,
+        crisisToday,
+    )
 
     fun getCaseById(id: String): CrisisCase = allCases.firstOrNull { it.id == id } ?: crisis2008
+
+    fun withLiveScenarioOverride(
+        title: String,
+        subtitle: String?,
+        inflationValue: String,
+        unemploymentValue: String,
+        currentRatePercent: Double,
+        headline: String?,
+        taylorRulePercent: Double?,
+        milestoneTitle: String?,
+        milestoneBody: String?,
+    ): CrisisCase {
+        val base = crisisToday
+        val firstMeeting = base.meetings.first()
+        val benchmark = taylorRulePercent ?: (currentRatePercent - 0.25).coerceAtLeast(0.25)
+        val updatedHeadlines = buildList {
+            if (!headline.isNullOrBlank()) add(headline.trim())
+            firstMeeting.headlines.forEach { if (size < 3 && it != headline?.trim()) add(it) }
+        }
+        val updatedFirst = firstMeeting.copy(
+            dateLabel = title.uppercase().take(20),
+            caseBadge = subtitle ?: "LIVE CASE · MCP PUSHED",
+            currentRatePercent = currentRatePercent,
+            taylorRuleTargetPercent = benchmark,
+            kpis = listOf(
+                KpiMetric(label = "Inflation:", value = inflationValue, subtitle = "MCP Live"),
+                KpiMetric(label = "Unemployment:", value = unemploymentValue, subtitle = "MCP Live"),
+                KpiMetric(
+                    label = "Fed Funds:",
+                    value = "%.2f%%".format(currentRatePercent),
+                    subtitle = "Current Target",
+                ),
+            ),
+            headlines = updatedHeadlines,
+            milestone = MilestonePopupData(
+                pointIndex = 24,
+                dateLabel = "Live",
+                title = milestoneTitle ?: "LIVE MCP SCENARIO",
+                benchmarkBadge = "Taylor Rule Benchmark: %.2f%%".format(benchmark),
+                body = milestoneBody ?: "Updated live from external MCP agent via localhost:8765/api/scenario.",
+            ),
+        )
+        val updatedMeetings = listOf(updatedFirst) + base.meetings.drop(1).mapIndexed { idx, meeting ->
+            meeting.copy(
+                currentRatePercent = (currentRatePercent - 0.25 * (idx + 1)).coerceAtLeast(0.25),
+                taylorRuleTargetPercent = (benchmark - 0.25 * (idx + 1)).coerceAtLeast(0.25),
+            )
+        }
+        val rateStart = currentRatePercent.toFloat()
+        return base.copy(
+            title = title,
+            subtitle = subtitle ?: "LIVE CASE · MCP PUSHED",
+            startingRatePercent = currentRatePercent,
+            actualRatePath = listOf(
+                rateStart,
+                (rateStart - 0.25f).coerceAtLeast(0f),
+                (rateStart - 0.50f).coerceAtLeast(0f),
+                (rateStart - 0.50f).coerceAtLeast(0f),
+                (rateStart - 0.75f).coerceAtLeast(0f),
+                (rateStart - 0.75f).coerceAtLeast(0f),
+                (rateStart - 1.00f).coerceAtLeast(0f),
+                (rateStart - 1.00f).coerceAtLeast(0f),
+            ),
+            meetings = updatedMeetings,
+        )
+    }
 }

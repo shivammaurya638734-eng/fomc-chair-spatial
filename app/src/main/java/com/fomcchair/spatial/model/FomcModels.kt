@@ -53,6 +53,13 @@ data class CrisisCase(
     val startingRatePercent: Double,
     val meetings: List<FomcMeeting>,
     val actualFedScore: ScorecardMetrics,
+    val ratePathLabels: List<String> = listOf("M1", "M2", "M3", "+3M", "+6M", "+9M"),
+    val actualRatePath: List<Float> = emptyList(),
+)
+
+data class CounterfactualTradeOff(
+    val label: String,
+    val description: String,
 )
 
 data class LockedDecision(

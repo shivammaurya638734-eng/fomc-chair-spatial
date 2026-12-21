@@ -13,13 +13,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.fomcchair.spatial.state.FomcViewModel
+import com.fomcchair.spatial.ui.components.YearNavRail
 import com.fomcchair.spatial.ui.panels.BriefingPanel
+import com.fomcchair.spatial.ui.panels.ChairScorecardView
 import com.fomcchair.spatial.ui.panels.RateCallPanel
+import com.fomcchair.spatial.ui.panels.RealityVsCallPanel
 import com.fomcchair.spatial.ui.theme.SpatialGlassTheme
 
 /**
- * Multi-window spatial workspace hosting the Briefing panel (left) and
- * Rate Call decision panel (center) for the 2008 Global Financial Crisis.
+ * Multi-window spatial workspace hosting the YearNavRail, Briefing panel,
+ * Rate Call decision panel, Reality vs. Your Call panel, and post-crisis Chair Scorecard.
  *
  * Launched natively via PICO OS 6 Spatial SDK's [mainApp] / [DefaultWindowContainer].
  */
@@ -33,41 +36,71 @@ fun FomcSpatialWorkspace(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 24.dp, vertical = 20.dp),
+                .padding(horizontal = 20.dp, vertical = 18.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Row(
-                modifier = Modifier.fillMaxSize(),
-                horizontalArrangement = Arrangement.spacedBy(24.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                BriefingPanel(
-                    meeting = state.currentMeeting,
+            if (state.isComplete && state.simulationResult != null) {
+                ChairScorecardView(
+                    crisisCase = state.crisisCase,
+                    result = state.simulationResult!!,
                     isDark = state.isDarkTheme,
-                    isMilestonePopupOpen = state.isMilestonePopupOpen,
-                    onMilestoneToggle = viewModel::toggleMilestonePopup,
-                    onMilestoneDismiss = viewModel::dismissMilestonePopup,
-                    onToggleTheme = viewModel::toggleTheme,
-                    modifier = Modifier.weight(0.46f),
-                )
-
-                RateCallPanel(
-                    meeting = state.currentMeeting,
-                    displayedCurrentRate = state.displayedCurrentRatePercent,
-                    projectedRate = state.projectedRatePercent,
-                    selectedBps = state.selectedBps,
-                    selectedGuidance = state.selectedGuidance,
-                    lockedDecisions = state.lockedDecisions,
-                    latestTradeOffNotes = state.latestTradeOffNotes,
-                    simulationResult = state.simulationResult,
-                    isComplete = state.isComplete,
-                    isDark = state.isDarkTheme,
-                    onSelectBps = viewModel::selectBps,
-                    onSelectGuidance = viewModel::selectGuidance,
-                    onLockDecision = viewModel::lockDecision,
                     onReplay = viewModel::replayCase,
-                    modifier = Modifier.weight(0.54f),
+                    onTryNextCase = viewModel::selectCase,
+                    onOpenLiveCall = { viewModel.selectCase("live_today") },
+                    onToggleTheme = viewModel::toggleTheme,
+                    modifier = Modifier.padding(horizontal = 120.dp),
                 )
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalArrangement = Arrangement.spacedBy(18.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    YearNavRail(
+                        cases = state.availableCases,
+                        selectedCaseId = state.crisisCase.id,
+                        isDark = state.isDarkTheme,
+                        onSelectCase = viewModel::selectCase,
+                    )
+
+                    BriefingPanel(
+                        meeting = state.currentMeeting,
+                        isDark = state.isDarkTheme,
+                        isMilestonePopupOpen = state.isMilestonePopupOpen,
+                        onMilestoneToggle = viewModel::toggleMilestonePopup,
+                        onMilestoneDismiss = viewModel::dismissMilestonePopup,
+                        onToggleTheme = viewModel::toggleTheme,
+                        modifier = Modifier.weight(0.34f),
+                    )
+
+                    RateCallPanel(
+                        meeting = state.currentMeeting,
+                        displayedCurrentRate = state.displayedCurrentRatePercent,
+                        projectedRate = state.projectedRatePercent,
+                        selectedBps = state.selectedBps,
+                        selectedGuidance = state.selectedGuidance,
+                        lockedDecisions = state.lockedDecisions,
+                        latestTradeOffNotes = state.latestTradeOffNotes,
+                        simulationResult = state.simulationResult,
+                        isComplete = state.isComplete,
+                        isDark = state.isDarkTheme,
+                        onSelectBps = viewModel::selectBps,
+                        onSelectGuidance = viewModel::selectGuidance,
+                        onLockDecision = viewModel::lockDecision,
+                        onReplay = viewModel::replayCase,
+                        modifier = Modifier.weight(0.36f),
+                    )
+
+                    RealityVsCallPanel(
+                        crisisCase = state.crisisCase,
+                        meeting = state.currentMeeting,
+                        lockedDecisions = state.lockedDecisions,
+                        pendingBps = state.selectedBps,
+                        pendingGuidance = state.selectedGuidance,
+                        isDark = state.isDarkTheme,
+                        modifier = Modifier.weight(0.30f),
+                    )
+                }
             }
         }
     }

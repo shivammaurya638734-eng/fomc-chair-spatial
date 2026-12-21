@@ -1,5 +1,6 @@
 package com.fomcchair.spatial.domain
 
+import com.fomcchair.spatial.model.CounterfactualTradeOff
 import com.fomcchair.spatial.model.CrisisCase
 import com.fomcchair.spatial.model.FomcMeeting
 import com.fomcchair.spatial.model.LockedDecision
@@ -66,7 +67,7 @@ object MacroSimulationEngine {
             }
 
             when (decision.guidance) {
-                "Whatever It Takes" -> {
+                "Whatever It Takes", "Support Growth" -> {
                     guidanceBonusEmployment += 1.5
                     guidanceBonusStability += 1.2
                     guidanceBonusInflation -= 0.8
@@ -75,7 +76,7 @@ object MacroSimulationEngine {
                     guidanceBonusInflation += 1.0
                     guidanceBonusStability += 0.6
                 }
-                "Fight Inflation" -> {
+                "Fight Inflation", "Anchor Inflation" -> {
                     guidanceBonusInflation += 2.2
                     guidanceBonusEmployment -= 1.5
                     guidanceBonusStability -= 1.0
@@ -124,6 +125,71 @@ object MacroSimulationEngine {
             verdictSummary = verdict,
             tradeOffNotes = tradeOffs,
         )
+    }
+
+    fun buildCounterfactualTradeOffs(
+        meeting: FomcMeeting,
+        bpsChange: Int,
+        guidance: String,
+    ): List<CounterfactualTradeOff> {
+        val projectedRate = computeResultingRate(meeting.currentRatePercent, bpsChange)
+        val gapBps = ((projectedRate - meeting.taylorRuleTargetPercent) * 100.0).roundToInt()
+        val cpiText = meeting.kpis.firstOrNull()?.value ?: "elevated"
+
+        val liquidityDesc = when {
+            bpsChange <= -75 -> "${formatBps(bpsChange)} aggressively relieves funding strain and anchors market liquidity."
+            bpsChange <= -50 -> "${formatBps(bpsChange)} alleviates immediate funding strain while preserving room for deeper moves."
+            bpsChange == 0 -> "Holding steady preserves ammunition but keeps short-term funding conditions tight."
+            bpsChange in 1..50 -> "${formatBps(bpsChange)} tightens financial conditions to cool excess demand."
+            else -> "${formatBps(bpsChange)} delivers decisive tightening to restore credibility quickly."
+        }
+
+        val inflationDesc = when {
+            bpsChange < 0 -> "Lowering rates eases credit, though inflation ($cpiText) remains a trailing concern."
+            bpsChange == 0 -> "Neutral posture awaits confirmation on whether $cpiText inflation cools organically."
+            else -> "Higher rates lean directly against $cpiText inflation while risking slower credit growth."
+        }
+
+        val dragDesc = when {
+            gapBps < -25 -> "Ends ${abs(gapBps)} bps below Taylor Rule (${formatRate(meeting.taylorRuleTargetPercent)}); watch for overheating."
+            gapBps > 25 -> "Ends $gapBps bps above Taylor Rule (${formatRate(meeting.taylorRuleTargetPercent)}); GDP contraction risks rise."
+            else -> "Tracks within ${abs(gapBps)} bps of Taylor Rule (${formatRate(meeting.taylorRuleTargetPercent)}) with \"$guidance\" tone."
+        }
+
+        return listOf(
+            CounterfactualTradeOff("Liquidity", liquidityDesc),
+            CounterfactualTradeOff("Inflation Risk", inflationDesc),
+            CounterfactualTradeOff("Economic Drag", dragDesc),
+        )
+    }
+
+    fun buildProjectedUserRatePath(
+        crisisCase: CrisisCase,
+        lockedDecisions: List<LockedDecision>,
+        pendingBps: Int,
+    ): List<Float> {
+        val start = crisisCase.startingRatePercent.toFloat()
+        val actualPath = crisisCase.actualRatePath
+        val points = mutableListOf(start)
+        var current = start
+
+        lockedDecisions.forEach { dec ->
+            current = dec.resultingRatePercent.toFloat()
+            points.add(current)
+        }
+
+        if (points.size <= crisisCase.meetings.size) {
+            current = computeResultingRate(current.toDouble(), pendingBps).toFloat()
+            points.add(current)
+        }
+
+        val targetSize = if (actualPath.isNotEmpty()) actualPath.size else 8
+        while (points.size < targetSize) {
+            val stepBias = if (pendingBps < 0) -0.15f else if (pendingBps > 0) 0.15f else 0f
+            current = (current + stepBias).coerceIn(0f, 10f)
+            points.add(current)
+        }
+        return points.take(targetSize)
     }
 
     fun buildTradeOffNotes(meeting: FomcMeeting, decision: LockedDecision): List<String> {

@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.update
 
 data class FomcUiState(
     val isDarkTheme: Boolean = true,
+    val availableCases: List<CrisisCase> = CrisisRepository.allCases,
     val crisisCase: CrisisCase = CrisisRepository.crisis2008,
     val currentMeetingIndex: Int = 0,
     val selectedBps: Int = -50,
@@ -22,6 +23,7 @@ data class FomcUiState(
     val latestTradeOffNotes: List<String> = emptyList(),
     val simulationResult: SimulationResult? = null,
     val isComplete: Boolean = false,
+    val lastMcpUpdateMessage: String? = null,
 ) {
     val currentMeeting: FomcMeeting
         get() = crisisCase.meetings[currentMeetingIndex.coerceIn(0, crisisCase.meetings.lastIndex)]
@@ -39,7 +41,7 @@ class FomcViewModel(
     private val _uiState = MutableStateFlow(
         FomcUiState(
             crisisCase = initialCase,
-            selectedBps = -50,
+            selectedBps = initialCase.meetings.first().actualBpsChange,
             selectedGuidance = initialCase.meetings.first().guidanceOptions.first(),
         ),
     )
@@ -47,6 +49,51 @@ class FomcViewModel(
 
     fun toggleTheme() {
         _uiState.update { it.copy(isDarkTheme = !it.isDarkTheme) }
+    }
+
+    fun selectCase(caseId: String) {
+        _uiState.update { state ->
+            val target = state.availableCases.firstOrNull { it.id == caseId } ?: return@update state
+            val firstMeeting = target.meetings.first()
+            val defaultBps = if (firstMeeting.rateOptionsBps.contains(firstMeeting.actualBpsChange)) {
+                firstMeeting.actualBpsChange
+            } else {
+                0
+            }
+            state.copy(
+                crisisCase = target,
+                currentMeetingIndex = 0,
+                selectedBps = defaultBps,
+                selectedGuidance = firstMeeting.guidanceOptions.first(),
+                isMilestonePopupOpen = false,
+                lockedDecisions = emptyList(),
+                latestTradeOffNotes = emptyList(),
+                simulationResult = null,
+                isComplete = false,
+            )
+        }
+    }
+
+    fun applyLiveScenario(updatedLiveCase: CrisisCase, summaryMessage: String) {
+        _uiState.update { state ->
+            val updatedList = state.availableCases.map {
+                if (it.id == updatedLiveCase.id) updatedLiveCase else it
+            }
+            val firstMeeting = updatedLiveCase.meetings.first()
+            state.copy(
+                availableCases = updatedList,
+                crisisCase = updatedLiveCase,
+                currentMeetingIndex = 0,
+                selectedBps = -50,
+                selectedGuidance = firstMeeting.guidanceOptions.first(),
+                isMilestonePopupOpen = false,
+                lockedDecisions = emptyList(),
+                latestTradeOffNotes = emptyList(),
+                simulationResult = null,
+                isComplete = false,
+                lastMcpUpdateMessage = summaryMessage,
+            )
+        }
     }
 
     fun selectBps(bps: Int) {
@@ -96,9 +143,14 @@ class FomcViewModel(
                 )
             } else {
                 val nextMeeting = state.crisisCase.meetings[nextIndex]
+                val nextDefaultBps = if (nextMeeting.rateOptionsBps.contains(nextMeeting.actualBpsChange)) {
+                    nextMeeting.actualBpsChange
+                } else {
+                    state.selectedBps
+                }
                 state.copy(
                     currentMeetingIndex = nextIndex,
-                    selectedBps = nextMeeting.actualBpsChange,
+                    selectedBps = nextDefaultBps,
                     selectedGuidance = state.selectedGuidance,
                     lockedDecisions = updatedDecisions,
                     latestTradeOffNotes = tradeOffs,
@@ -110,18 +162,6 @@ class FomcViewModel(
     }
 
     fun replayCase() {
-        _uiState.update { state ->
-            val firstMeeting = state.crisisCase.meetings.first()
-            state.copy(
-                currentMeetingIndex = 0,
-                selectedBps = -50,
-                selectedGuidance = firstMeeting.guidanceOptions.first(),
-                isMilestonePopupOpen = false,
-                lockedDecisions = emptyList(),
-                latestTradeOffNotes = emptyList(),
-                simulationResult = null,
-                isComplete = false,
-            )
-        }
+        selectCase(_uiState.value.crisisCase.id)
     }
 }

@@ -43,4 +43,19 @@ class MacroSimulationEngineTest {
         assertTrue(result.userMetrics.marketStability in 35..98)
         assertEquals("HAWKISH DEFENDER", result.ratingBadge)
     }
+
+    @Test
+    fun repositoryContainsAllFourCrisesAndCounterfactuals() {
+        assertEquals(4, CrisisRepository.allCases.size)
+        val inflationCase = CrisisRepository.getCaseById("inflation_2022")
+        val tradeOffs = MacroSimulationEngine.buildCounterfactualTradeOffs(
+            meeting = inflationCase.meetings.first(),
+            bpsChange = 75,
+            guidance = "Anchor Inflation",
+        )
+        assertEquals(3, tradeOffs.size)
+        assertEquals("Liquidity", tradeOffs[0].label)
+        assertEquals("Inflation Risk", tradeOffs[1].label)
+        assertEquals("Economic Drag", tradeOffs[2].label)
+    }
 }
