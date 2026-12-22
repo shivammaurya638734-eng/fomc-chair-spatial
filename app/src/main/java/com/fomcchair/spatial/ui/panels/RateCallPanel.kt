@@ -71,15 +71,41 @@ fun RateCallPanel(
                     onReplay = onReplay,
                 )
             } else {
-                // Header
-                Text(
-                    text = "RATE CALL · MEETING ${meeting.meetingNumber} OF ${meeting.totalMeetings}",
-                    color = palette.textPrimary,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.6.sp,
-                    maxLines = 1,
-                )
+                // Header + Reset Scenario pill
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "RATE CALL · MEETING ${meeting.meetingNumber} OF ${meeting.totalMeetings}",
+                        color = palette.textPrimary,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 0.5.sp,
+                        maxLines = 1,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 10.dp),
+                    )
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(palette.innerCardBg, RoundedCornerShape(50))
+                            .border(1.dp, palette.innerCardBorder, RoundedCornerShape(50))
+                            .clickable(onClick = onReplay)
+                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = "↻ Reset Scenario",
+                            color = palette.textSecondary,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                        )
+                    }
+                }
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = "DECISION: TARGET FED FUNDS RATE (CURRENT: ${MacroSimulationEngine.formatRate(displayedCurrentRate)})",
