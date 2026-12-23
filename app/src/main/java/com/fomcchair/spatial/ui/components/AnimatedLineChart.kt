@@ -63,9 +63,13 @@ fun AnimatedLineChart(
         )
     }
 
-    val minVal = remember(points) { (points.minOrNull() ?: 0f) - 22f }
-    val maxVal = remember(points) { (points.maxOrNull() ?: 1f) + 18f }
-    val range = (maxVal - minVal).coerceAtLeast(1f)
+    val rawMin = remember(points) { points.minOrNull() ?: 0f }
+    val rawMax = remember(points) { points.maxOrNull() ?: 1f }
+    val rawRange = (rawMax - rawMin).coerceAtLeast(0.5f)
+    val verticalPad = rawRange * 0.14f
+    val minVal = rawMin - verticalPad
+    val maxVal = rawMax + verticalPad
+    val range = (maxVal - minVal).coerceAtLeast(0.1f)
     val lineColor = if (isDark) palette.accentBlue.copy(alpha = 0.92f) else palette.actualFedGrey
 
     Column(modifier = modifier.fillMaxWidth()) {

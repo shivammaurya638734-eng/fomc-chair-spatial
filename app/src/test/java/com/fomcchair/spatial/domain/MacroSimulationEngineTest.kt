@@ -58,4 +58,33 @@ class MacroSimulationEngineTest {
         assertEquals("Inflation Risk", tradeOffs[1].label)
         assertEquals("Economic Drag", tradeOffs[2].label)
     }
+
+    @Test
+    fun inflation2022ActualTighteningBeatsDovishPathAndMatchesChartLength() {
+        val inflation2022 = CrisisRepository.crisis2022
+        val actualPath = listOf(
+            LockedDecision(1, "Jun 22", 75, "Anchor Inflation", 1.75),
+            LockedDecision(2, "Jul 22", 75, "Anchor Inflation", 2.50),
+            LockedDecision(3, "Sep 22", 75, "Anchor Inflation", 3.25),
+        )
+        val dovishMistake = listOf(
+            LockedDecision(1, "Jun 22", -50, "Support Growth", 0.50),
+            LockedDecision(2, "Jul 22", -50, "Support Growth", 0.00),
+            LockedDecision(3, "Sep 22", -50, "Support Growth", 0.00),
+        )
+
+        val actualResult = MacroSimulationEngine.evaluate(inflation2022, actualPath)
+        val dovishResult = MacroSimulationEngine.evaluate(inflation2022, dovishMistake)
+
+        assertTrue(actualResult.userMetrics.inflationControl > dovishResult.userMetrics.inflationControl)
+        assertTrue(actualResult.userMetrics.overallScore > dovishResult.userMetrics.overallScore)
+        assertEquals("AGGRESSIVE DOVE", dovishResult.ratingBadge)
+
+        val projected = MacroSimulationEngine.buildProjectedUserRatePath(
+            crisisCase = inflation2022,
+            lockedDecisions = actualPath.take(1),
+            pendingBps = 75,
+        )
+        assertEquals(inflation2022.actualRatePath.size, projected.size)
+    }
 }

@@ -80,7 +80,7 @@ fun FomcSpatialWorkspace(
                         onMilestoneToggle = viewModel::toggleMilestonePopup,
                         onMilestoneDismiss = viewModel::dismissMilestonePopup,
                         onToggleTheme = viewModel::toggleTheme,
-                        modifier = Modifier.weight(0.34f),
+                        modifier = Modifier.weight(0.33f),
                     )
 
                     RateCallPanel(
@@ -98,7 +98,7 @@ fun FomcSpatialWorkspace(
                         onSelectGuidance = viewModel::selectGuidance,
                         onLockDecision = viewModel::lockDecision,
                         onReplay = viewModel::replayCase,
-                        modifier = Modifier.weight(0.36f),
+                        modifier = Modifier.weight(0.39f),
                     )
 
                     RealityVsCallPanel(
@@ -108,7 +108,7 @@ fun FomcSpatialWorkspace(
                         pendingBps = state.selectedBps,
                         pendingGuidance = state.selectedGuidance,
                         isDark = state.isDarkTheme,
-                        modifier = Modifier.weight(0.30f),
+                        modifier = Modifier.weight(0.28f),
                     )
                 }
             }

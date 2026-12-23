@@ -60,9 +60,9 @@ fun BriefingPanel(
                     Text(
                         text = "THE BRIEFING · ${meeting.dateLabel}",
                         color = palette.textPrimary,
-                        fontSize = 20.sp,
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.6.sp,
+                        letterSpacing = 0.5.sp,
                         maxLines = 1,
                     )
                     Spacer(modifier = Modifier.height(6.dp))
@@ -126,7 +126,7 @@ fun BriefingPanel(
                     metric = kpis[2],
                     isDark = isDark,
                     inlineLayout = true,
-                    modifier = Modifier.fillMaxWidth(0.58f),
+                    modifier = Modifier.fillMaxWidth(0.68f),
                 )
             }
 
@@ -146,10 +146,13 @@ fun BriefingPanel(
                     Text(
                         text = meeting.chartTitle,
                         color = palette.textSecondary,
-                        fontSize = 11.sp,
+                        fontSize = 10.sp,
                         fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 0.7.sp,
+                        letterSpacing = 0.4.sp,
                         maxLines = 1,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
                     )
                     meeting.milestone?.let { ms ->
                         PillBadge(

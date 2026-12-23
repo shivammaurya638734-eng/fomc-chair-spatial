@@ -329,7 +329,7 @@ private fun GuidanceChip(
             .background(bgColor, shape)
             .border(width = if (isSelected) 1.5.dp else 1.dp, color = borderColor, shape = shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
