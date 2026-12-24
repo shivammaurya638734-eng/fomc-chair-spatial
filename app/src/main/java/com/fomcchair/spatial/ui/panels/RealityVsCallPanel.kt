@@ -33,6 +33,7 @@ import com.pico.spatial.ui.design.Text
 fun RealityVsCallPanel(
     crisisCase: CrisisCase,
     meeting: FomcMeeting,
+    displayedCurrentRate: Double = meeting.currentRatePercent,
     lockedDecisions: List<LockedDecision>,
     pendingBps: Int,
     pendingGuidance: String,
@@ -49,6 +50,7 @@ fun RealityVsCallPanel(
         meeting = meeting,
         bpsChange = pendingBps,
         guidance = pendingGuidance,
+        currentRatePercent = displayedCurrentRate,
     )
 
     Column(modifier = modifier) {

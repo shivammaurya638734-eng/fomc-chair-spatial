@@ -87,4 +87,17 @@ class MacroSimulationEngineTest {
         )
         assertEquals(inflation2022.actualRatePath.size, projected.size)
     }
+
+    @Test
+    fun counterfactualTradeOffsUseCarriedForwardRate() {
+        val meeting2 = CrisisRepository.crisis2008.meetings[1] // historical 1.50%, Taylor benchmark 1.00%
+        val tradeOffs = MacroSimulationEngine.buildCounterfactualTradeOffs(
+            meeting = meeting2,
+            bpsChange = 0,
+            guidance = "Data-Dependent",
+            currentRatePercent = 0.50,
+        )
+        val drag = tradeOffs.first { it.label == "Economic Drag" }
+        assertTrue("Expected carried-forward gap of 50 bps below 1.00%, got: ${drag.description}", drag.description.contains("50 bps below"))
+    }
 }

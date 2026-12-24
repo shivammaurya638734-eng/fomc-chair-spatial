@@ -1,5 +1,6 @@
 package com.fomcchair.spatial
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -15,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.fomcchair.spatial.data.LocalMcpBridgeServer
 import com.fomcchair.spatial.state.FomcViewModel
+import com.fomcchair.spatial.ui.components.PillBadge
 import com.fomcchair.spatial.ui.components.YearNavRail
 import com.fomcchair.spatial.ui.panels.BriefingPanel
 import com.fomcchair.spatial.ui.panels.ChairScorecardView
@@ -104,6 +106,7 @@ fun FomcSpatialWorkspace(
                     RealityVsCallPanel(
                         crisisCase = state.crisisCase,
                         meeting = state.currentMeeting,
+                        displayedCurrentRate = state.displayedCurrentRatePercent,
                         lockedDecisions = state.lockedDecisions,
                         pendingBps = state.selectedBps,
                         pendingGuidance = state.selectedGuidance,
@@ -111,6 +114,18 @@ fun FomcSpatialWorkspace(
                         modifier = Modifier.weight(0.28f),
                     )
                 }
+            }
+
+            state.lastMcpUpdateMessage?.let { message ->
+                PillBadge(
+                    text = "$message  ·  Tap to dismiss",
+                    isDark = state.isDarkTheme,
+                    accentStyle = true,
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = 2.dp)
+                        .clickable(onClick = viewModel::dismissMcpBanner),
+                )
             }
         }
     }

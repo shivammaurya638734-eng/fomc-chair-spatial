@@ -131,8 +131,9 @@ object MacroSimulationEngine {
         meeting: FomcMeeting,
         bpsChange: Int,
         guidance: String,
+        currentRatePercent: Double = meeting.currentRatePercent,
     ): List<CounterfactualTradeOff> {
-        val projectedRate = computeResultingRate(meeting.currentRatePercent, bpsChange)
+        val projectedRate = computeResultingRate(currentRatePercent, bpsChange)
         val gapBps = ((projectedRate - meeting.taylorRuleTargetPercent) * 100.0).roundToInt()
         val cpiText = meeting.kpis.firstOrNull()?.value ?: "elevated"
 

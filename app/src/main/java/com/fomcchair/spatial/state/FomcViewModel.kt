@@ -112,6 +112,10 @@ class FomcViewModel(
         _uiState.update { it.copy(isMilestonePopupOpen = false) }
     }
 
+    fun dismissMcpBanner() {
+        _uiState.update { it.copy(lastMcpUpdateMessage = null) }
+    }
+
     fun lockDecision() {
         _uiState.update { state ->
             if (state.isComplete) return@update state
