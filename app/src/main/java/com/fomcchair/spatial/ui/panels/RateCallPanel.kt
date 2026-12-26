@@ -41,6 +41,7 @@ import com.pico.spatial.ui.design.Text
 @Composable
 fun RateCallPanel(
     meeting: FomcMeeting,
+    crisisYearLabel: String = "2008",
     displayedCurrentRate: Double,
     projectedRate: Double,
     selectedBps: Int,
@@ -66,6 +67,7 @@ fun RateCallPanel(
         ) {
             if (isComplete && simulationResult != null) {
                 CompletedPolicyContent(
+                    yearLabel = crisisYearLabel,
                     result = simulationResult,
                     isDark = isDark,
                     onReplay = onReplay,
@@ -344,6 +346,7 @@ private fun GuidanceChip(
 
 @Composable
 private fun CompletedPolicyContent(
+    yearLabel: String,
     result: SimulationResult,
     isDark: Boolean,
     onReplay: () -> Unit,
@@ -356,7 +359,7 @@ private fun CompletedPolicyContent(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "CHAIR SCORECARD · 2008",
+            text = "CHAIR SCORECARD · ${yearLabel.uppercase()}",
             color = palette.textPrimary,
             fontSize = 19.sp,
             fontWeight = FontWeight.Bold,
@@ -477,7 +480,7 @@ private fun CompletedPolicyContent(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = "Replay 2008 Crisis",
+            text = "Replay $yearLabel Crisis",
             color = palette.primaryActionText,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,

@@ -87,6 +87,7 @@ fun FomcSpatialWorkspace(
 
                     RateCallPanel(
                         meeting = state.currentMeeting,
+                        crisisYearLabel = state.crisisCase.yearLabel,
                         displayedCurrentRate = state.displayedCurrentRatePercent,
                         projectedRate = state.projectedRatePercent,
                         selectedBps = state.selectedBps,

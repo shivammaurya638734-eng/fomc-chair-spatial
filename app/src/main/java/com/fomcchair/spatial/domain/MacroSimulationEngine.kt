@@ -198,7 +198,7 @@ object MacroSimulationEngine {
         val liquidityNote = when {
             decision.bpsChange <= -75 -> "Liquidity: ${formatBps(decision.bpsChange)} aggressively relieves interbank funding stress."
             decision.bpsChange <= -50 -> "Liquidity: ${formatBps(decision.bpsChange)} alleviates immediate strain while preserving policy space."
-            decision.bpsChange == 0 -> "Liquidity: Holding at ${formatRate(meeting.currentRatePercent)} leaves credit markets exposed to tighter spreads."
+            decision.bpsChange == 0 -> "Liquidity: Holding at ${formatRate(decision.resultingRatePercent)} leaves credit markets exposed to tighter spreads."
             else -> "Liquidity: ${formatBps(decision.bpsChange)} tightens funding conditions sharply during elevated market stress."
         }
         val taylorNote = when {

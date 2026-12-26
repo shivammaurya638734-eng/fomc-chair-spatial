@@ -84,6 +84,10 @@ class LocalMcpBridgeServer(
                     ?.trim()
                     ?.toIntOrNull() ?: 0
 
+                if (contentLength < 0) {
+                    writeJsonResponse(socket.getOutputStream(), 400, """{"ok":false,"error":"Invalid Content-Length"}""")
+                    return
+                }
                 if (contentLength > MAX_BODY_BYTES) {
                     writeJsonResponse(socket.getOutputStream(), 413, """{"ok":false,"error":"Payload too large"}""")
                     return
