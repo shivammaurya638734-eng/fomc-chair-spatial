@@ -566,7 +566,7 @@ object CrisisRepository {
     ): CrisisCase {
         val base = crisisToday
         val firstMeeting = base.meetings.first()
-        val benchmark = taylorRulePercent ?: (currentRatePercent - 0.25).coerceAtLeast(0.25)
+        val benchmark = taylorRulePercent ?: (currentRatePercent - 0.25).coerceAtLeast(0.0)
         val updatedHeadlines = buildList {
             if (!headline.isNullOrBlank()) add(headline.trim())
             firstMeeting.headlines.forEach { if (size < 3 && it != headline?.trim()) add(it) }
@@ -596,8 +596,8 @@ object CrisisRepository {
         )
         val updatedMeetings = listOf(updatedFirst) + base.meetings.drop(1).mapIndexed { idx, meeting ->
             meeting.copy(
-                currentRatePercent = (currentRatePercent - 0.25 * (idx + 1)).coerceAtLeast(0.25),
-                taylorRuleTargetPercent = (benchmark - 0.25 * (idx + 1)).coerceAtLeast(0.25),
+                currentRatePercent = (currentRatePercent - 0.25 * (idx + 1)).coerceAtLeast(0.0),
+                taylorRuleTargetPercent = (benchmark - 0.25 * (idx + 1)).coerceAtLeast(0.0),
             )
         }
         val rateStart = currentRatePercent.toFloat()

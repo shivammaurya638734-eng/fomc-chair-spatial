@@ -116,10 +116,14 @@ class LocalMcpBridgeServer(
                         val subtitle = json.optString("subtitle", "LIVE CASE · MCP PUSHED")
                         val inflation = json.optString("inflation", "3.1%").ifBlank { "3.1%" }
                         val unemployment = json.optString("unemployment", "4.3%").ifBlank { "4.3%" }
-                        val currentRate = json.optDouble("current_rate", 4.25).coerceIn(0.0, 12.0)
+                        val currentRate = json.optDouble("current_rate", 4.25)
+                            .takeIf { it.isFinite() }
+                            ?.coerceIn(0.0, 12.0) ?: 4.25
                         val headline = json.optString("headline", "").takeIf { it.isNotBlank() }
                         val taylorRule = if (json.has("taylor_rule_target") && !json.isNull("taylor_rule_target")) {
-                            json.optDouble("taylor_rule_target", currentRate - 0.25).coerceIn(0.0, 12.0)
+                            json.optDouble("taylor_rule_target", Double.NaN)
+                                .takeIf { it.isFinite() }
+                                ?.coerceIn(0.0, 12.0)
                         } else {
                             null
                         }

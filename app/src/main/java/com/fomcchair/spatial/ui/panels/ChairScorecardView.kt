@@ -69,6 +69,11 @@ fun ChairScorecardView(
             contentPadding = 26.dp,
         ) {
             // Header row
+            val scorecardTitle = if (crisisCase.id == "live_today") {
+                "CHAIR SCORECARD · LIVE CALL"
+            } else {
+                "CHAIR SCORECARD · ${crisisCase.yearLabel.uppercase()} CRISIS"
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -76,7 +81,7 @@ fun ChairScorecardView(
             ) {
                 PillBadge(text = "$caseLabel · COMPLETED", isDark = isDark)
                 Text(
-                    text = "CHAIR SCORECARD · ${crisisCase.yearLabel.uppercase()} CRISIS",
+                    text = scorecardTitle,
                     color = palette.textPrimary,
                     fontSize = 21.sp,
                     fontWeight = FontWeight.Bold,
@@ -298,7 +303,7 @@ fun ChairScorecardView(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             OrnamentDockButton(
-                text = "↻  Replay ${crisisCase.yearLabel}",
+                text = if (crisisCase.id == "live_today") "↻  Replay Live" else "↻  Replay ${crisisCase.yearLabel}",
                 isDark = isDark,
                 onClick = onReplay,
             )
