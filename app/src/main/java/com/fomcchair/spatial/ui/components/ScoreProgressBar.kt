@@ -85,10 +85,12 @@ fun ScoreProgressBar(
                 )
 
                 if (isAccent) {
-                    val center = Offset(fillWidth, size.height / 2f)
+                    val outerRadius = 7.dp.toPx()
+                    val knobX = fillWidth.coerceIn(outerRadius, (size.width - outerRadius).coerceAtLeast(outerRadius))
+                    val center = Offset(knobX, size.height / 2f)
                     drawCircle(
                         color = Color.White,
-                        radius = 7.dp.toPx(),
+                        radius = outerRadius,
                         center = center,
                     )
                     drawCircle(

@@ -5,7 +5,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -50,15 +49,41 @@ fun DualPathChart(
     }
 
     val allValues = remember(actualPath, userPath) { actualPath + userPath }
-    val minVal = (allValues.minOrNull() ?: 0f) - 0.35f
+    val minVal = ((allValues.minOrNull() ?: 0f) - 0.35f).coerceAtLeast(0f)
     val maxVal = (allValues.maxOrNull() ?: 5f) + 0.35f
     val range = (maxVal - minVal).coerceAtLeast(0.5f)
 
     Column(modifier = modifier.fillMaxWidth()) {
-        Box(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Column(
+                modifier = Modifier
+                    .height(142.dp)
+                    .padding(vertical = 8.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = "%.1f%%".format(maxVal),
+                    color = palette.textSecondary.copy(alpha = 0.85f),
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                )
+                Text(
+                    text = "%.1f%%".format(minVal),
+                    color = palette.textSecondary.copy(alpha = 0.85f),
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                )
+            }
+
             Canvas(
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .weight(1f)
                     .height(142.dp),
             ) {
                 val topPad = 14f
@@ -115,34 +140,13 @@ fun DualPathChart(
                     }
                 }
             }
-
-            Column(
-                modifier = Modifier
-                    .height(142.dp)
-                    .align(Alignment.CenterStart)
-                    .padding(vertical = 2.dp),
-                verticalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = "%.1f%%".format(maxVal),
-                    color = palette.textSecondary.copy(alpha = 0.8f),
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Medium,
-                )
-                Text(
-                    text = "%.1f%%".format(minVal.coerceAtLeast(0f)),
-                    color = palette.textSecondary.copy(alpha = 0.8f),
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Medium,
-                )
-            }
         }
 
         if (xAxisLabels.isNotEmpty()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 6.dp),
+                    .padding(start = 34.dp, top = 6.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 xAxisLabels.forEach { label ->

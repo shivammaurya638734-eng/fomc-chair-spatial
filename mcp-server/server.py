@@ -13,7 +13,9 @@ import urllib.error
 import urllib.request
 from typing import Optional
 
-BRIDGE_URL = "http://127.0.0.1:8765/api/scenario"
+BRIDGE_BASE_URL = "http://127.0.0.1:8765"
+BRIDGE_URL = f"{BRIDGE_BASE_URL}/api/scenario"
+HEALTH_URL = f"{BRIDGE_BASE_URL}/health"
 
 
 def _post_scenario(payload: dict) -> dict:
@@ -26,6 +28,18 @@ def _post_scenario(payload: dict) -> dict:
     )
     with urllib.request.urlopen(req, timeout=5) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def check_bridge_health() -> str:
+    """Check whether FOMC Chair Spatial's local MCP bridge is reachable."""
+    try:
+        with urllib.request.urlopen(HEALTH_URL, timeout=3) as resp:
+            return f"Bridge reachable: {resp.read().decode('utf-8')}"
+    except urllib.error.URLError as exc:
+        return (
+            f"Bridge unreachable at {HEALTH_URL} ({exc}). "
+            "Ensure the app is running and run: adb forward tcp:8765 tcp:8765"
+        )
 
 
 def push_fomc_scenario(
@@ -47,10 +61,11 @@ def push_fomc_scenario(
         "unemployment": unemployment,
         "current_rate": current_rate,
         "headline": headline,
-        "taylor_rule_target": taylor_rule_target,
         "milestone_title": milestone_title,
         "milestone_body": milestone_body,
     }
+    if taylor_rule_target is not None:
+        payload["taylor_rule_target"] = taylor_rule_target
     try:
         result = _post_scenario(payload)
         return f"Scenario pushed successfully: {json.dumps(result)}"
@@ -72,12 +87,15 @@ def _run_mcp_server() -> None:
         raise SystemExit(1)
 
     mcp = FastMCP("fomc-chair-spatial")
+    mcp.tool()(check_bridge_health)
     mcp.tool()(push_fomc_scenario)
     mcp.run()
 
 
 if __name__ == "__main__":
-    if "--test" in sys.argv:
+    if "--health" in sys.argv:
+        print(check_bridge_health())
+    elif "--test" in sys.argv:
         print(
             push_fomc_scenario(
                 title="2026 Tariff Shock",
