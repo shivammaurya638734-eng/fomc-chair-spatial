@@ -100,4 +100,14 @@ class MacroSimulationEngineTest {
         val drag = tradeOffs.first { it.label == "Economic Drag" }
         assertTrue("Expected carried-forward gap of 50 bps below 1.00%, got: ${drag.description}", drag.description.contains("50 bps below"))
     }
+
+    @Test
+    fun computeResultingRateClampsBoundsAndFormatsCleanly() {
+        assertEquals(0.0, MacroSimulationEngine.computeResultingRate(0.25, -100), 0.0001)
+        assertEquals(12.0, MacroSimulationEngine.computeResultingRate(11.50, 75), 0.0001)
+        assertEquals("0.00%", MacroSimulationEngine.formatRate(0.0))
+        assertEquals("Hold", MacroSimulationEngine.formatBps(0))
+        assertEquals("+75 bps", MacroSimulationEngine.formatBps(75))
+        assertEquals("-50 bps", MacroSimulationEngine.formatBps(-50))
+    }
 }

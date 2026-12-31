@@ -188,8 +188,11 @@ fun AnimatedLineChart(
             // Clickable 36.dp target over the milestone dot + date label + SpatialPopup anchor
             if (milestone != null && points.isNotEmpty()) {
                 val dotPos = pointOffset(milestone.pointIndex)
-                val targetSizePx = with(androidx.compose.ui.platform.LocalDensity.current) { 36.dp.toPx() }
-                val labelOffsetY = (dotPos.y - targetSizePx * 0.95f).coerceAtLeast(0f).roundToInt()
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                val targetSizePx = with(density) { 36.dp.toPx() }
+                val labelHalfWidthPx = with(density) { 26.dp.toPx() }
+                val labelMinRightMarginPx = with(density) { 72.dp.toPx() }
+                val labelOffsetY = (dotPos.y - with(density) { 30.dp.toPx() }).coerceAtLeast(0f).roundToInt()
 
                 Text(
                     text = milestone.dateLabel,
@@ -199,7 +202,9 @@ fun AnimatedLineChart(
                     maxLines = 1,
                     modifier = Modifier.offset {
                         IntOffset(
-                            x = (dotPos.x - 22f).coerceIn(0f, (widthPx - 64f).coerceAtLeast(0f)).roundToInt(),
+                            x = (dotPos.x - labelHalfWidthPx)
+                                .coerceIn(0f, (widthPx - labelMinRightMarginPx).coerceAtLeast(0f))
+                                .roundToInt(),
                             y = labelOffsetY,
                         )
                     },

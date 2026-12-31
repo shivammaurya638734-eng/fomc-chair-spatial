@@ -6,8 +6,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -167,10 +169,18 @@ fun ChairScorecardView(
                 contentPadding = 20.dp,
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Min),
                     horizontalArrangement = Arrangement.spacedBy(24.dp),
                 ) {
                     // Left column: YOUR RECORD
+                    val scoreDelta = result.userMetrics.overallScore - result.actualFedMetrics.overallScore
+                    val deltaLabel = when {
+                        scoreDelta > 0 -> "+$scoreDelta vs Fed"
+                        scoreDelta < 0 -> "$scoreDelta vs Fed"
+                        else -> "Even vs Fed"
+                    }
                     Column(modifier = Modifier.weight(1f)) {
                         Column(modifier = Modifier.padding(bottom = 14.dp)) {
                             Text(
@@ -181,9 +191,10 @@ fun ChairScorecardView(
                                 letterSpacing = 0.5.sp,
                             )
                             Text(
-                                text = "Score: ${result.userMetrics.overallScore}/100",
-                                color = palette.textSecondary,
+                                text = "Score: ${result.userMetrics.overallScore}/100 · $deltaLabel",
+                                color = if (scoreDelta >= 0) palette.accentBlue else palette.textSecondary,
                                 fontSize = 12.sp,
+                                fontWeight = if (scoreDelta >= 0) FontWeight.SemiBold else FontWeight.Normal,
                             )
                         }
                         ScoreProgressBar(
@@ -212,7 +223,7 @@ fun ChairScorecardView(
                     Box(
                         modifier = Modifier
                             .width(1.dp)
-                            .height(190.dp)
+                            .fillMaxHeight()
                             .background(palette.dividerColor),
                     )
 
